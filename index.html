@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Адвент-календарь для Андрея</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="phone-container">
+    <div class="calendar-wrapper" id="calendarWrapper">
+      <!-- Твой макет из Figma без цифры 30 -->
+      <img src="calendar-bg.png" alt="Адвент-календарь" class="bg-image">
+
+      <!-- Динамический счётчик дней до Нового года -->
+      <div class="countdown-number" id="countdownNumber">30</div>
+
+      <!-- Слой с кликабельными окошками -->
+      <div class="windows-layer" id="windowsLayer"></div>
+    </div>
+  </main>
+
+  <!-- Всплывающее уведомление, если день ещё не наступил -->
+  <div class="toast" id="toast">Не подглядывать! Откроется позже ❤️</div>
+
+  <!-- Модальное окно с подарком -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+      <div class="modal-date" id="modalDate">1 декабря</div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="gifts.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: #F7F5EE;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* Узкий мобильный формат */
+.phone-container {
+  width: 100%;
+  max-width: 420px;
+  background-color: #FCFBF7;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.05);
+}
+
+.calendar-wrapper {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+}
+
+.bg-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+/* Динамическая цифра в шапке */
+.countdown-number {
+  position: absolute;
+  top: 12.6%;      /* Позиция ровно между "До Нового года" и "дней" */
+  left: 42.5%;
+  transform: translate(-50%, -50%);
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(28px, 8.5vw, 36px);
+  color: #E31E24;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.windows-layer {
+  position: absolute;
+  inset: 0;
+}
+
+/* Интерактивные зоны поверх окошек */
+.window-slot {
+  position: absolute;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color 0.25s ease, transform 0.15s ease;
+}
+
+/* Закрытые (будущие) окошки — полупрозрачная вуаль в цвет фона */
+.window-slot.locked {
+  background-color: rgba(252, 251, 247, 0.58);
+  backdrop-filter: blur(0.5px);
+}
+
+.window-slot.locked:active {
+  transform: scale(0.97);
+}
+
+/* Доступные и уже открытые окошки */
+.window-slot.unlocked:active {
+  transform: scale(0.96);
+}
+
+/* Тост-уведомление снизу */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: #2F4F46;
+  color: #FCFBF7;
+  padding: 12px 20px;
+  border-radius: 99px;
+  font-size: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 100;
+  white-space: nowrap;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* Модальное окно с подарком */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 30, 30, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 200;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  background: #FCFBF7;
+  border: 1.5px solid #2F4F46;
+  border-radius: 12px;
+  padding: 28px 22px 24px;
+  text-align: center;
+  transform: scale(0.92);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-backdrop.open .modal-card {
+  transform: scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #2F4F46;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.modal-date {
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 28px;
+  color: #E31E24;
+  margin-bottom: 14px;
+}
+
+.modal-body p {
+  font-size: 17px;
+  line-height: 1.45;
+  color: #2F4F46;
+  margin-bottom: 12px;
+  white-space: pre-line;
+}
+
+.modal-body img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
