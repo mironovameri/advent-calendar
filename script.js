@@ -1,53 +1,53 @@
-// Координаты каждого из 31 окошка в процентах от размеров твоей картинки
+// Точные координаты каждого из 31 окошка под пропорции твоей картинки
 const SLOTS = [
   // Ряд 1: 1, 2, три
-  { day: 1,  left: 4.5,  top: 32.0, width: 22.0, height: 4.4 },
-  { day: 2,  left: 28.0, top: 32.0, width: 21.5, height: 4.4 },
-  { day: 3,  left: 51.0, top: 32.0, width: 44.5, height: 4.4 },
+  { day: 1,  left: 6.8,  top: 31.8, width: 20.6, height: 4.65 },
+  { day: 2,  left: 29.0, top: 31.8, width: 20.4, height: 4.65 },
+  { day: 3,  left: 51.0, top: 31.8, width: 42.2, height: 4.65 },
 
   // Ряд 2: 4, 5 (звезда), 6
-  { day: 4,  left: 4.5,  top: 36.8, width: 44.5, height: 4.4 },
-  { day: 5,  left: 51.0, top: 36.8, width: 21.5, height: 4.4 },
-  { day: 6,  left: 74.0, top: 36.8, width: 21.5, height: 4.4 },
+  { day: 4,  left: 6.8,  top: 36.85, width: 42.6, height: 4.65 },
+  { day: 5,  left: 51.0, top: 36.85, width: 20.4, height: 4.65 },
+  { day: 6,  left: 73.0, top: 36.85, width: 20.2, height: 4.65 },
 
   // Ряд 3–4: 7 (высокая), 8, 9, 10, 11, 12
-  { day: 7,  left: 4.5,  top: 41.6, width: 22.0, height: 9.2 },
-  { day: 8,  left: 28.0, top: 41.6, width: 21.5, height: 4.4 },
-  { day: 9,  left: 51.0, top: 41.6, width: 44.5, height: 4.4 },
-  { day: 10, left: 28.0, top: 46.4, width: 21.5, height: 4.4 },
-  { day: 11, left: 51.0, top: 46.4, width: 21.5, height: 4.4 },
-  { day: 12, left: 74.0, top: 46.4, width: 21.5, height: 4.4 },
+  { day: 7,  left: 6.8,  top: 41.9, width: 20.6, height: 9.7 },
+  { day: 8,  left: 29.0, top: 41.9, width: 20.4, height: 4.65 },
+  { day: 9,  left: 51.0, top: 41.9, width: 42.2, height: 4.65 },
+  { day: 10, left: 29.0, top: 46.95, width: 20.4, height: 4.65 },
+  { day: 11, left: 51.0, top: 46.95, width: 20.4, height: 4.65 },
+  { day: 12, left: 73.0, top: 46.95, width: 20.2, height: 4.65 },
 
   // Ряд 5: 13, 14, 15
-  { day: 13, left: 4.5,  top: 51.2, width: 22.0, height: 4.4 },
-  { day: 14, left: 28.0, top: 51.2, width: 44.5, height: 4.4 },
-  { day: 15, left: 74.0, top: 51.2, width: 21.5, height: 4.4 },
+  { day: 13, left: 6.8,  top: 52.0, width: 20.6, height: 4.65 },
+  { day: 14, left: 29.0, top: 52.0, width: 42.4, height: 4.65 },
+  { day: 15, left: 73.0, top: 52.0, width: 20.2, height: 4.65 },
 
   // Ряд 6: 16, 17, 18
-  { day: 16, left: 4.5,  top: 56.0, width: 44.5, height: 4.4 },
-  { day: 17, left: 51.0, top: 56.0, width: 21.5, height: 4.4 },
-  { day: 18, left: 74.0, top: 56.0, width: 21.5, height: 4.4 },
+  { day: 16, left: 6.8,  top: 57.05, width: 42.6, height: 4.65 },
+  { day: 17, left: 51.0, top: 57.05, width: 20.4, height: 4.65 },
+  { day: 18, left: 73.0, top: 57.05, width: 20.2, height: 4.65 },
 
   // Ряд 7: 19, 20 (звезда), 21
-  { day: 19, left: 4.5,  top: 60.8, width: 22.0, height: 4.4 },
-  { day: 20, left: 28.0, top: 60.8, width: 21.5, height: 4.4 },
-  { day: 21, left: 51.0, top: 60.8, width: 44.5, height: 4.4 },
+  { day: 19, left: 6.8,  top: 62.1, width: 20.6, height: 4.65 },
+  { day: 20, left: 29.0, top: 62.1, width: 20.4, height: 4.65 },
+  { day: 21, left: 51.0, top: 62.1, width: 42.2, height: 4.65 },
 
   // Ряд 8–9: 22, 23, 24 (высокая), 25, 26, 27
-  { day: 22, left: 4.5,  top: 65.6, width: 44.5, height: 4.4 },
-  { day: 23, left: 51.0, top: 65.6, width: 21.5, height: 4.4 },
-  { day: 24, left: 74.0, top: 65.6, width: 21.5, height: 9.2 },
-  { day: 25, left: 4.5,  top: 70.4, width: 22.0, height: 4.4 },
-  { day: 26, left: 28.0, top: 70.4, width: 21.5, height: 4.4 },
-  { day: 27, left: 51.0, top: 70.4, width: 21.5, height: 4.4 },
+  { day: 22, left: 6.8,  top: 67.15, width: 42.6, height: 4.65 },
+  { day: 23, left: 51.0, top: 67.15, width: 20.4, height: 4.65 },
+  { day: 24, left: 73.0, top: 67.15, width: 20.2, height: 9.7 },
+  { day: 25, left: 6.8,  top: 72.2, width: 20.6, height: 4.65 },
+  { day: 26, left: 29.0, top: 72.2, width: 20.4, height: 4.65 },
+  { day: 27, left: 51.0, top: 72.2, width: 20.4, height: 4.65 },
 
   // Ряд 10: 28, 29, 30
-  { day: 28, left: 4.5,  top: 75.2, width: 22.0, height: 4.4 },
-  { day: 29, left: 28.0, top: 75.2, width: 44.5, height: 4.4 },
-  { day: 30, left: 74.0, top: 75.2, width: 21.5, height: 4.4 },
+  { day: 28, left: 6.8,  top: 77.25, width: 20.6, height: 4.65 },
+  { day: 29, left: 29.0, top: 77.25, width: 42.4, height: 4.65 },
+  { day: 30, left: 73.0, top: 77.25, width: 20.2, height: 4.65 },
 
   // Ряд 11: 31 (большое финальное окошко)
-  { day: 31, left: 4.5,  top: 80.2, width: 91.0, height: 10.2 }
+  { day: 31, left: 6.8,  top: 82.3, width: 86.4, height: 10.6 }
 ];
 
 // Получаем точное московское время (UTC+3)
