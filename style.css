@@ -54,27 +54,18 @@ body {
   inset: 0;
 }
 
-/* Интерактивные зоны поверх окошек */
+/* Интерактивные зоны поверх окошек (полностью прозрачные, без вуали) */
 .window-slot {
   position: absolute;
   cursor: pointer;
   border-radius: 6px;
-  transition: background-color 0.25s ease, transform 0.15s ease;
+  background-color: transparent;
+  transition: transform 0.15s ease;
 }
 
-/* Закрытые (будущие) окошки — полупрозрачная вуаль в цвет фона */
-.window-slot.locked {
-  background-color: rgba(252, 251, 247, 0.58);
-  backdrop-filter: blur(0.5px);
-}
-
-.window-slot.locked:active {
-  transform: scale(0.97);
-}
-
-/* Доступные и уже открытые окошки */
+.window-slot.locked:active,
 .window-slot.unlocked:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 /* Тост-уведомление снизу */
