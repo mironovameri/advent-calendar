@@ -96,6 +96,27 @@ function saveOpenedDay(day) {
   }
 }
 
+// Сохранение отмеченных пунктов чек-листа
+function getCheckedItems(day) {
+  try {
+    return JSON.parse(localStorage.getItem(`advent_checklist_${day}_2026`) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function toggleCheckedItem(day, idx) {
+  const checked = getCheckedItems(day);
+  const pos = checked.indexOf(idx);
+  if (pos === -1) {
+    checked.push(idx);
+  } else {
+    checked.splice(pos, 1);
+  }
+  localStorage.setItem(`advent_checklist_${day}_2026`, JSON.stringify(checked));
+  return checked.includes(idx);
+}
+
 function showToast(text) {
   const toast = document.getElementById("toast");
   toast.textContent = text;
@@ -121,6 +142,52 @@ function openGiftModal(day) {
     const p = document.createElement("p");
     p.textContent = gift.text;
     body.appendChild(p);
+  }
+
+  if (gift.checklist && Array.isArray(gift.checklist)) {
+    if (gift.checklistTitle) {
+      const h = document.createElement("div");
+      h.className = "checklist-heading";
+      h.textContent = gift.checklistTitle;
+      body.appendChild(h);
+    }
+
+    if (gift.checklistSubtitle) {
+      const sub = document.createElement("div");
+      sub.className = "checklist-subtitle";
+      sub.textContent = gift.checklistSubtitle;
+      body.appendChild(sub);
+    }
+
+    const ul = document.createElement("ul");
+    ul.className = "checklist-list";
+    const checkedIndices = getCheckedItems(day);
+
+    gift.checklist.forEach((itemText, idx) => {
+      const li = document.createElement("li");
+      li.className = "checklist-item";
+      if (checkedIndices.includes(idx)) {
+        li.classList.add("checked");
+      }
+
+      const circle = document.createElement("span");
+      circle.className = "checklist-circle";
+
+      const span = document.createElement("span");
+      span.textContent = itemText;
+
+      li.appendChild(circle);
+      li.appendChild(span);
+
+      li.addEventListener("click", () => {
+        const isNowChecked = toggleCheckedItem(day, idx);
+        li.classList.toggle("checked", isNowChecked);
+      });
+
+      ul.appendChild(li);
+    });
+
+    body.appendChild(ul);
   }
 
   if (gift.image) {

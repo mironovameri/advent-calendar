@@ -43,7 +43,7 @@ body {
   font-family: "Times New Roman", Times, Georgia, serif;
   font-style: italic;
   font-weight: 400;
-  font-size: clamp(56px, 16vw, 72px); /* Увеличено в 2 раза */
+  font-size: clamp(56px, 16vw, 72px);
   color: #E31E24;
   line-height: 1;
   pointer-events: none;
@@ -54,7 +54,7 @@ body {
   inset: 0;
 }
 
-/* Интерактивные зоны поверх окошек (полностью прозрачные, без вуали) */
+/* Интерактивные зоны поверх окошек */
 .window-slot {
   position: absolute;
   cursor: pointer;
@@ -116,6 +116,8 @@ body {
   position: relative;
   width: 100%;
   max-width: 360px;
+  max-height: 85vh;
+  overflow-y: auto;
   background: #FCFBF7;
   border: 1.5px solid #2F4F46;
   border-radius: 12px;
@@ -164,4 +166,64 @@ body {
   height: auto;
   border-radius: 8px;
   display: block;
+}
+
+/* Стили для интерактивного чек-листа итогов года */
+.checklist-heading {
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 56px; /* Ровно в 2 раза больше чем .modal-date (28px) */
+  line-height: 0.95;
+  color: #E31E24;
+  text-align: center;
+  margin-top: 2px;
+  margin-bottom: 10px;
+}
+
+.checklist-subtitle {
+  font-size: 14px;
+  color: #2F4F46;
+  opacity: 0.8;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.checklist-list {
+  list-style: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 15px;
+  line-height: 1.35;
+  color: #2F4F46;
+  transition: opacity 0.2s ease;
+}
+
+.checklist-circle {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1.5px solid #E31E24;
+  background-color: transparent;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.checklist-item:active .checklist-circle {
+  transform: scale(0.88);
+}
+
+.checklist-item.checked .checklist-circle {
+  background-color: #E31E24;
 }
