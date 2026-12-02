@@ -7,7 +7,7 @@ const GIFTS = {
   2: {
     title: "2 декабря",
     text: "",
-    image: "day2.jpg"
+    image: "day2.png"
   },
   3: {
     title: "3 декабря",
