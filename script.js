@@ -144,6 +144,36 @@ function openGiftModal(day) {
     body.appendChild(p);
   }
 
+  // Интерактивный открывающийся конверт
+  if (gift.envelope && gift.envelope.closedImage && gift.envelope.openImage) {
+    const stage = document.createElement("div");
+    stage.className = "envelope-stage";
+
+    const closedImg = document.createElement("img");
+    closedImg.src = gift.envelope.closedImage;
+    closedImg.alt = "Закрытый конверт";
+    closedImg.className = "envelope-img-closed";
+
+    const openImg = document.createElement("img");
+    openImg.src = gift.envelope.openImage;
+    openImg.alt = "Открытый конверт";
+    openImg.className = "envelope-img-open";
+
+    stage.appendChild(closedImg);
+    stage.appendChild(openImg);
+    body.appendChild(stage);
+
+    const hint = document.createElement("div");
+    hint.className = "envelope-hint";
+    hint.textContent = gift.envelope.hint || "Нажми на конверт, чтобы открыть";
+    body.appendChild(hint);
+
+    stage.addEventListener("click", () => {
+      stage.classList.toggle("is-open");
+    });
+  }
+
+  // Интерактивный чек-лист
   if (gift.checklist && Array.isArray(gift.checklist)) {
     if (gift.checklistTitle) {
       const h = document.createElement("div");
