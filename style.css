@@ -228,14 +228,13 @@ body {
   background-color: #E31E24;
 }
 
-/* Анимация открывающегося конверта */
+/* Анимация открывающегося конверта (ИСПРАВЛЕНО: высота подстраивается под открытый конверт) */
 .envelope-stage {
-  position: relative;
+  display: grid;
   width: 100%;
   cursor: pointer;
   user-select: none;
   border-radius: 8px;
-  overflow: hidden;
   transition: transform 0.2s ease;
 }
 
@@ -243,30 +242,33 @@ body {
   transform: scale(0.98);
 }
 
-.envelope-img-closed {
+.envelope-img-closed,
+.envelope-img-open {
+  grid-area: 1 / 1;
   width: 100%;
   height: auto;
   display: block;
   border-radius: 8px;
+}
+
+.envelope-img-closed {
+  align-self: end;
+  z-index: 2;
   transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .envelope-img-open {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 8px;
+  z-index: 1;
   opacity: 0;
-  transform: scale(0.92) translateY(10px);
-  transition: opacity 0.65s ease 0.1s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+  transform: scale(0.94) translateY(10px);
+  transition: opacity 0.65s ease 0.08s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
   pointer-events: none;
 }
 
 .envelope-stage.is-open .envelope-img-closed {
   opacity: 0;
-  transform: scale(1.04) translateY(-6px);
+  transform: scale(1.03) translateY(-6px);
+  pointer-events: none;
 }
 
 .envelope-stage.is-open .envelope-img-open {
