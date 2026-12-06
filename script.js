@@ -144,6 +144,44 @@ function openGiftModal(day) {
     body.appendChild(p);
   }
 
+  // Акцентный список причин (например, на 7 декабря)
+  if (gift.reasons && Array.isArray(gift.reasons)) {
+    if (gift.reasonsTitle) {
+      const h = document.createElement("div");
+      h.className = "reasons-heading";
+      h.textContent = gift.reasonsTitle;
+      body.appendChild(h);
+    }
+
+    if (gift.reasonsSubtitle) {
+      const sub = document.createElement("div");
+      sub.className = "reasons-subtitle";
+      sub.textContent = gift.reasonsSubtitle;
+      body.appendChild(sub);
+    }
+
+    const ul = document.createElement("ul");
+    ul.className = "reasons-list";
+
+    gift.reasons.forEach((reasonText, idx) => {
+      const li = document.createElement("li");
+      li.className = "reasons-item";
+
+      const num = document.createElement("span");
+      num.className = "reasons-num";
+      num.textContent = `${idx + 1}.`;
+
+      const span = document.createElement("span");
+      span.textContent = reasonText;
+
+      li.appendChild(num);
+      li.appendChild(span);
+      ul.appendChild(li);
+    });
+
+    body.appendChild(ul);
+  }
+
   // Интерактивный открывающийся конверт
   if (gift.envelope && gift.envelope.closedImage && gift.envelope.openImage) {
     const stage = document.createElement("div");
