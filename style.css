@@ -52,6 +52,51 @@ body {
 .windows-layer {
   position: absolute;
   inset: 0;
+  z-index: 4;
+}
+
+/* Слой падающего снега поверх всей главной страницы календаря */
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 50;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.snow-layer.active {
+  opacity: 1;
+}
+
+.snowflake {
+  position: absolute;
+  top: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #FFFFFF, rgba(255, 255, 255, 0.85));
+  box-shadow: 0 0 4px rgba(47, 79, 70, 0.25);
+  animation-name: snow-fall, snow-sway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+}
+
+@keyframes snow-fall {
+  0% {
+    top: -16px;
+  }
+  100% {
+    top: 105vh;
+  }
+}
+
+@keyframes snow-sway {
+  0%, 100% {
+    margin-left: 0px;
+  }
+  50% {
+    margin-left: 18px;
+  }
 }
 
 /* Интерактивные зоны поверх окошек */
@@ -166,6 +211,67 @@ body {
   height: auto;
   border-radius: 8px;
   display: block;
+}
+
+/* Блок включения снега на 9 декабря */
+.snow-toggle-heading {
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 28px; /* Такой же размер как .modal-date */
+  line-height: 1.15;
+  color: #E31E24;
+  text-align: center;
+  margin-top: 4px;
+  margin-bottom: 22px;
+}
+
+.snow-switch-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.snow-switch-btn {
+  position: relative;
+  width: 72px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1.5px solid #E31E24;
+  background-color: #F7F5EE;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.snow-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background-color: #E31E24;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+  box-shadow: 0 2px 6px rgba(227, 30, 36, 0.25);
+}
+
+.snow-switch-btn.is-on {
+  background-color: #E31E24;
+  border-color: #E31E24;
+}
+
+.snow-switch-btn.is-on .snow-switch-knob {
+  transform: translateX(34px);
+  background-color: #FCFBF7;
+}
+
+.snow-switch-status {
+  font-size: 14px;
+  color: #2F4F46;
+  opacity: 0.85;
 }
 
 /* Стили для интерактивного чек-листа итогов года */

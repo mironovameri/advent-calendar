@@ -50,25 +50,8 @@ const SLOTS = [
   { day: 31, left: 6.8,  top: 82.3, width: 86.4, height: 10.6 }
 ];
 
-// Получаем точное московское время (UTC+3)
-async function getMoscowDate() {
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 2500);
-    const res = await fetch("https://worldtimeapi.org/api/timezone/Europe/Moscow", {
-      signal: controller.signal
-    });
-    clearTimeout(timeout);
-    if (res.ok) {
-      const data = await res.json();
-      const datePart = data.datetime.split("T")[0];
-      const [year, month, day] = datePart.split("-").map(Number);
-      return { year, month, day };
-    }
-  } catch (e) {
-    // Фоллбэк: переводим локальное время устройства в UTC+3
-  }
-
+// Получаем точное московское время (UTC+3) локально без внешних запросов
+function getMoscowDate() {
   const now = new Date();
   const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
   const mskDate = new Date(utcMs + 3 * 3600000);
@@ -77,6 +60,64 @@ async function getMoscowDate() {
     month: mskDate.getMonth() + 1,
     day: mskDate.getDate()
   };
+}
+
+// Состояние падающего снега на главной странице
+function isSnowEnabled() {
+  try {
+    return localStorage.getItem("advent_snow_2026") === "1";
+  } catch {
+    return false;
+  }
+}
+
+function setSnowEnabled(enabled) {
+  try {
+    localStorage.setItem("advent_snow_2026", enabled ? "1" : "0");
+  } catch {}
+  applySnowState(enabled);
+}
+
+function ensureSnowLayer() {
+  let layer = document.getElementById("snowLayer");
+  if (!layer) {
+    layer = document.createElement("div");
+    layer.id = "snowLayer";
+    layer.className = "snow-layer";
+
+    const flakesCount = 46;
+    for (let i = 0; i < flakesCount; i++) {
+      const flake = document.createElement("span");
+      flake.className = "snowflake";
+      const size = 4 + (i % 5) * 1.6;
+      const left = ((i * 19.7) % 100).toFixed(1);
+      const fallDuration = (6.5 + (i % 7) * 1.15).toFixed(2);
+      const swayDuration = (2.8 + (i % 4) * 0.7).toFixed(2);
+      const delay = (-((i * 1.37) % 8)).toFixed(2);
+      const opacity = (0.55 + (i % 4) * 0.13).toFixed(2);
+
+      flake.style.width = `${size}px`;
+      flake.style.height = `${size}px`;
+      flake.style.left = `${left}%`;
+      flake.style.opacity = opacity;
+      flake.style.animationDuration = `${fallDuration}s, ${swayDuration}s`;
+      flake.style.animationDelay = `${delay}s, ${delay}s`;
+
+      layer.appendChild(flake);
+    }
+
+    document.body.appendChild(layer);
+  }
+  return layer;
+}
+
+function applySnowState(enabled) {
+  const layer = ensureSnowLayer();
+  if (enabled) {
+    layer.classList.add("active");
+  } else {
+    layer.classList.remove("active");
+  }
 }
 
 // Загружаем список уже открытых окошек из памяти браузера
@@ -142,6 +183,49 @@ function openGiftModal(day) {
     const p = document.createElement("p");
     p.textContent = gift.text;
     body.appendChild(p);
+  }
+
+  // Переключатель снега на главной странице (например, на 9 декабря)
+  if (gift.snowToggleTitle) {
+    const heading = document.createElement("div");
+    heading.className = "snow-toggle-heading";
+    heading.textContent = gift.snowToggleTitle;
+    body.appendChild(heading);
+
+    const wrap = document.createElement("div");
+    wrap.className = "snow-switch-wrap";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "snow-switch-btn";
+    btn.setAttribute("aria-label", gift.snowToggleTitle);
+
+    const knob = document.createElement("span");
+    knob.className = "snow-switch-knob";
+    btn.appendChild(knob);
+
+    const status = document.createElement("div");
+    status.className = "snow-switch-status";
+
+    const syncBtnUi = (on) => {
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      status.textContent = on
+        ? (gift.snowOnLabel || "Снег идёт")
+        : (gift.snowOffLabel || "Выключен");
+    };
+
+    syncBtnUi(isSnowEnabled());
+
+    btn.addEventListener("click", () => {
+      const nextState = !isSnowEnabled();
+      setSnowEnabled(nextState);
+      syncBtnUi(nextState);
+    });
+
+    wrap.appendChild(btn);
+    wrap.appendChild(status);
+    body.appendChild(wrap);
   }
 
   // Акцентный список причин (например, на 7 декабря)
@@ -268,8 +352,10 @@ function openGiftModal(day) {
   document.getElementById("modalBackdrop").classList.add("open");
 }
 
-async function initCalendar() {
-  const msk = await getMoscowDate();
+function initCalendar() {
+  applySnowState(isSnowEnabled());
+
+  const msk = getMoscowDate();
 
   let maxAvailableDay = 0;
   if (msk.month === 12) {
